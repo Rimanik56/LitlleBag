@@ -56,6 +56,7 @@
 | `Player/BugController2D.cs` | Движение жука: бег, прыжок, двойной прыжок, карабканье (отдаёт состояние) |
 | `Player/BugSpriteAnimator.cs` | Покадровая анимация спрайтом по состоянию (idle/run/jump/fall), без Animator |
 | `Systems/CameraFollow2D.cs` | Плавное слежение камеры за жуком + границы уровня |
+| `Systems/LevelBootstrap.cs` | Собирает первый срез «Газон» в рантайме (земля, жук, камера, сборы, чекпоинт, лужа, HUD) |
 | `Systems/GameManager.cs` | Синглтон: счётчики ресурсов + точка респауна |
 | `Systems/Checkpoint.cs` | Чекпоинт-цветок (сохраняет респаун) |
 | `Collectibles/Collectible.cs` | Собираемый предмет (росинка/семя/лист) |
