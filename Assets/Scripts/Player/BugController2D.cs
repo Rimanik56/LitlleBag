@@ -37,6 +37,12 @@ namespace LittleBag.Player
         private float _vertical;
         private SpriteRenderer _sprite;
 
+        // --- Состояние для аниматора и других систем (только чтение) ---
+        public Vector2 Velocity => _rb != null ? _rb.velocity : Vector2.zero;
+        public bool IsGrounded => _isGrounded;
+        public bool IsClimbing => _isClimbing;
+        public bool FacingLeft => _sprite != null && _sprite.flipX;
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
