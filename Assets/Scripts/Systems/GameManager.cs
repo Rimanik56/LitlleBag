@@ -65,5 +65,22 @@ namespace LittleBag.Systems
                 _ => 0
             };
         }
+
+        /// <summary>Хватает ли ресурсов на указанную стоимость.</summary>
+        public bool CanAfford(int dewCost, int seedCost, int leafCost)
+        {
+            return dewDrops >= dewCost && seeds >= seedCost && leaves >= leafCost;
+        }
+
+        /// <summary>Пытается списать ресурсы. Возвращает true, если хватило и списали.</summary>
+        public bool TrySpend(int dewCost, int seedCost, int leafCost)
+        {
+            if (!CanAfford(dewCost, seedCost, leafCost)) return false;
+            dewDrops -= dewCost;
+            seeds -= seedCost;
+            leaves -= leafCost;
+            OnResourcesChanged?.Invoke();
+            return true;
+        }
     }
 }
